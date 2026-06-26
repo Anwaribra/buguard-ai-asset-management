@@ -71,6 +71,15 @@ asset-management-ai/
 │       └── ai_service.py
 ```
 
+## Dataset
+
+> [!NOTE]
+> Since the sample dataset was not provided, I created a representative dataset based on the schema and examples in the assessment document.
+
+- The generated dataset ([sample_assets.json](file:///home/anwar/Projects/asset-management-ai/sample_data/sample_assets.json)) strictly follows the official asset schema.
+- It contains representative domains, subdomains, IP addresses, services, certificates, technologies, relationships, tags, and metadata.
+- This dataset is intended only for demonstration and evaluation purposes.
+
 ---
 
 ## Environment Variables

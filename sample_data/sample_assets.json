@@ -1,0 +1,81 @@
+{
+  "assets": [
+    {
+      "type": "domain",
+      "value": "example.com",
+      "status": "active",
+      "source": "manual_input",
+      "metadata_json": {
+        "owner": "IT Operations",
+        "dns_provider": "Route53"
+      },
+      "tags": ["production", "external-facing"]
+    },
+    {
+      "type": "subdomain",
+      "value": "api.example.com",
+      "status": "active",
+      "source": "subdomain_scanner",
+      "metadata_json": {
+        "environment": "production",
+        "load_balancer": "AWS ALB"
+      },
+      "tags": ["production", "api"]
+    },
+    {
+      "type": "ip_address",
+      "value": "192.168.1.100",
+      "status": "active",
+      "source": "network_discovery",
+      "metadata_json": {
+        "internal_ip": true,
+        "os": "Ubuntu 22.04"
+      },
+      "tags": ["internal", "database-host"]
+    },
+    {
+      "type": "service",
+      "value": "postgresql-db",
+      "status": "active",
+      "source": "port_scanner",
+      "metadata_json": {
+        "port": 5432,
+        "version": "PostgreSQL 16"
+      },
+      "tags": ["internal", "database"]
+    },
+    {
+      "type": "certificate",
+      "value": "api.example.com SSL",
+      "status": "active",
+      "source": "cert_monitor",
+      "metadata_json": {
+        "issuer": "Let's Encrypt",
+        "expiration_date": "2026-12-31T23:59:59Z"
+      },
+      "tags": ["security", "ssl"]
+    }
+  ],
+  "relationships": [
+    {
+      "source_asset_id": "00000000-0000-0000-0000-000000000001",
+      "target_asset_id": "00000000-0000-0000-0000-000000000002",
+      "relationship_type": "hosts_subdomain"
+    },
+    {
+      "source_asset_id": "00000000-0000-0000-0000-000000000002",
+      "target_asset_id": "00000000-0000-0000-0000-000000000003",
+      "relationship_type": "resolves_to_ip"
+    },
+    {
+      "source_asset_id": "00000000-0000-0000-0000-000000000003",
+      "target_asset_id": "00000000-0000-0000-0000-000000000004",
+      "relationship_type": "runs_service"
+    },
+    {
+      "source_asset_id": "00000000-0000-0000-0000-000000000002",
+      "target_asset_id": "00000000-0000-0000-0000-000000000005",
+      "relationship_type": "secured_by"
+    }
+  ]
+}
